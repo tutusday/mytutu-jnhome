@@ -134,7 +134,7 @@ if(navigator.userAgent.indexOf('Whale/')>-1){document.documentElement.style.colo
               shape: 'petal',
               count: 20,
               speed: 0.6,
-              size:,
+              size: [3, 7],
               colors: ['#fff3b0', '#ffeaa0', '#ffd93d', '#ffe066', '#ffd27f', '#f7c46c'],
               layer: 9999,
               shade: true
