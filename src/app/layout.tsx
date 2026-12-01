@@ -24,6 +24,7 @@ import { PageFrame } from '@/lib/pageRefresh';
 import { MenuGuard } from '@/components/shell/MenuGuard';
 import { ServerBoot } from '@/components/shell/ServerBoot';
 import { siteMeta } from '@/lib/siteMeta';
+import Script from 'next/script';
 
 /**
  * 링크를 미리 읽어 가는 쪽(카톡·디스코드·검색)은 서버가 돌려준 HTML만 본다.
@@ -127,21 +128,7 @@ if(navigator.userAgent.indexOf('Whale/')>-1){document.documentElement.style.colo
           </AuthProvider>
         </ThemeProvider>
         </ServerBoot>
-        // 1. 파일 맨 위 import 구문들에 아래 한 줄을 추가하세요.
-import Script from 'next/script';
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="ko">
-      <body>
-        {children}
-
-        {/* 2. 여기부터 파티클 효과 코드를 추가하세요 */}
-        <Script id="particle-settings" strategy="beforeInteractive">
+ <Script id="particle-settings" strategy="beforeInteractive">
           {`
             window.PARTICLE_SETTINGS = {
               shape: 'petal',
@@ -155,10 +142,6 @@ export default function RootLayout({
           `}
         </Script>
         <Script src="/images/particle-effect.js" strategy="afterInteractive" />
-      </body>
-    </html>
-  );
-}
       </body>
     </html>
   );
