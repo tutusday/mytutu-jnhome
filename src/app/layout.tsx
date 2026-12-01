@@ -127,6 +127,38 @@ if(navigator.userAgent.indexOf('Whale/')>-1){document.documentElement.style.colo
           </AuthProvider>
         </ThemeProvider>
         </ServerBoot>
+        // 1. 파일 맨 위 import 구문들에 아래 한 줄을 추가하세요.
+import Script from 'next/script';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="ko">
+      <body>
+        {children}
+
+        {/* 2. 여기부터 파티클 효과 코드를 추가하세요 */}
+        <Script id="particle-settings" strategy="beforeInteractive">
+          {`
+            window.PARTICLE_SETTINGS = {
+              shape: 'petal',
+              count: 20,
+              speed: 0.6,
+              size:,
+              colors: ['#fff3b0', '#ffeaa0', '#ffd93d', '#ffe066', '#ffd27f', '#f7c46c'],
+              layer: 9999,
+              shade: true
+            };
+          `}
+        </Script>
+        <Script src="/images/particle-effect.js" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}
       </body>
     </html>
   );
